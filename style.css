@@ -433,6 +433,428 @@ nav{
     gap: 15px;
   }
 }
+/* ================= RESPONSIVE OVERRIDES =================
+   Appended after the original styles so these rules take precedence.
+   Desktop layout is retained while tablet/mobile widths are fluid.
+========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+header {
+  min-height: 620px;
+  height: 80vh;
+  height: clamp(560px, 80vh, 820px);
+  background-position: center;
+  background-size: cover;
+}
+
+header .box {
+  height: 100%;
+}
+
+nav {
+  width: min(100% - 48px, 1200px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  top: 24px;
+  height: auto;
+  align-items: center;
+  gap: 16px;
+}
+
+nav > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+nav img {
+  display: block;
+  width: clamp(110px, 15vw, 200px);
+  height: auto;
+}
+
+.content {
+  width: min(92%, 850px);
+  max-width: 850px;
+  min-height: 0;
+  height: calc(100% - 70px);
+  padding: 40px 0 20px;
+}
+
+.content > :nth-child(1) {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.12;
+}
+
+.content > :nth-child(2) {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.content > :nth-child(3) {
+  font-size: clamp(.95rem, 1.6vw, 1.1rem);
+  text-align: center;
+}
+
+.content .search {
+  width: min(100%, 620px);
+  align-items: stretch;
+}
+
+.content .search input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 16px;
+  color: white;
+  border: 1px solid #777;
+  border-radius: 4px;
+}
+
+.content .btn-start {
+  padding: 14px 24px;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  white-space: nowrap;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.container,
+.container2,
+.container3,
+.content2,
+footer {
+  width: min(76%, 1085px);
+  max-width: 1085px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container {
+  height: auto;
+  min-width: 0;
+}
+
+.container .section-title,
+.container2 > .section-title,
+.container3 > .section-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+}
+
+.slider {
+  min-width: 0;
+  overscroll-behavior-x: contain;
+}
+
+.card {
+  width: clamp(145px, 17vw, 200px);
+  height: clamp(210px, 24vw, 280px);
+}
+
+.container2 {
+  height: auto;
+  overflow: visible;
+}
+
+.section {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card2 {
+  width: auto;
+  min-width: 0;
+  height: 300px;
+  flex: initial;
+}
+
+.card2 img {
+  left: auto;
+  top: auto;
+  align-self: flex-end;
+  max-width: 75px;
+}
+
+.container3 {
+  height: auto;
+}
+
+.questionbox {
+  width: 100%;
+}
+
+.faq {
+  gap: 18px;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.faq img {
+  flex: 0 0 25px;
+}
+
+.content2 {
+  margin: 70px auto;
+}
+
+.content2 .search {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+#search input {
+  flex: 1 1 300px;
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 1rem;
+}
+
+#search .btn-start {
+  padding: 12px 22px;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+footer {
+  height: auto;
+  padding-bottom: 40px;
+  margin-top: 40px;
+}
+
+.foot-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#para {
+  padding-top: 30px;
+}
+
+/* Medium tablets and small laptops */
+@media (max-width: 900px) {
+  .container,
+  .container2,
+  .container3,
+  .content2,
+  footer {
+    width: min(90%, 1085px);
+  }
+
+  .section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card2 {
+    height: 260px;
+  }
+
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  header {
+    min-height: 570px;
+    height: 72vh;
+    background-position: center;
+  }
+
+  nav {
+    width: calc(100% - 32px);
+    top: 16px;
+    gap: 8px;
+  }
+
+  nav > div {
+    gap: 8px;
+  }
+
+  nav img {
+    width: 105px;
+  }
+
+  .language-select {
+    padding: 5px 8px;
+  }
+
+  .btn-sign {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .content {
+    width: calc(100% - 32px);
+    height: calc(100% - 55px);
+    padding-top: 45px;
+    gap: 12px;
+  }
+
+  .content > :nth-child(1) {
+    font-size: clamp(1.7rem, 7vw, 2.25rem) !important;
+    line-height: 1.15;
+  }
+
+  .content > :nth-child(2),
+  .content > :nth-child(3) {
+    font-size:  .95rem;
+    line-height: 1.4;
+  }
+
+  .content .search,
+  .content2 .search {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .content .search input,
+  #search input {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 50px;
+  }
+
+  .content .btn-start,
+  #search .btn-start {
+    width: 100%;
+    min-height: 48px;
+    text-align: center;
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  .container,
+  .container2,
+  .container3,
+  .content2,
+  footer {
+    width: calc(100% - 32px);
+  }
+
+  .container {
+    margin-top: 24px;
+  }
+
+  .section-title {
+    margin-bottom: 16px;
+  }
+
+  .slider {
+    gap: 12px;
+    padding: 8px 4px 18px;
+  }
+
+  .card {
+    width: 135px;
+    height: 195px;
+    padding: 0;
+  }
+
+  .number {
+    font-size: 58px;
+    left: -8px;
+    bottom: 5px;
+  }
+
+  .container2 {
+    margin-top: 28px;
+  }
+
+  .section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card2 {
+    height: auto;
+    min-height: 205px;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .card2 img {
+    width: 62px;
+    height: 62px;
+  }
+
+  .container3 {
+    margin-top: 32px;
+  }
+
+  .questionbox {
+    margin: 8px auto;
+  }
+
+  .faq {
+    padding: 18px 16px;
+    font-size: 1rem;
+  }
+
+  .faq img {
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
+  }
+
+  .content2 {
+    margin: 48px auto;
+  }
+
+  .content2 p {
+    line-height: 1.5;
+  }
+
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  footer {
+    margin-top: 32px;
+  }
+
+  #btn2 {
+    margin-top: 28px;
+  }
+
+  #para {
+    padding-top: 24px;
+    line-height: 1.4;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  nav img {
+    width: 88px;
+  }
+
+  .btn-sign {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  .card {
+    width: 118px;
+    height: 172px;
+  }
+
+  .foot-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 
 
